@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afromap — Territórios Vivos, Histórias Conectadas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F3;
+      --surface-white: #FFFFFF;
+      --green-dark: #1E4634;
+      --green-mid: #2E664C;
+      --green-soft: #E9F2EC;
+      --terracotta: #9E472A;
+      --terracotta-soft: #F7ECE8;
+      --text-primary: #1F2D27;
+      --text-secondary: #5C6B64;
+      --text-muted: #7F8E87;
+      --border-light: #E6E3DA;
+      --shadow-card: 0 2px 10px rgba(31, 45, 39, 0.04);
+      --shadow-float: 0 4px 16px rgba(31, 45, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-shell {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 36px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Cabeçalho idêntico ao Figma */
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .main-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .region-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding-top: 18px;
+      white-space: nowrap;
+    }
+
+    .region-badge svg {
+      color: var(--terracotta);
+    }
+
+    /* Barra de filtros horizontal */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrapper svg {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px 0 40px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--green-dark);
+      box-shadow: 0 0 0 3px rgba(30, 70, 52, 0.08);
+    }
+
+    .filter-select, .filter-btn {
+      height: 42px;
+      padding: 0 16px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .filter-select {
+      padding-right: 34px;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235C6B64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-select:hover, .filter-btn:hover {
+      border-color: #CFCBC0;
+      background-color: #FCFBF8;
+    }
+
+    /* Área principal: Lista à esquerda + Mapa fixo à direita */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 24px;
+      align-items: start;
+      flex: 1;
+    }
+
+    /* Coluna esquerda: Comunidades */
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 210px);
+      min-height: 520px;
+    }
+
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .list-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .count-pill {
+      background: #EFECE4;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .list-subbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .sort-btn {
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sort-btn:hover {
+      color: var(--green-dark);
+    }
+
+    .cards-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+    }
+
+    .cards-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .cards-scroll::-webkit-scrollbar-thumb {
+      background: #DCD8CE;
+      border-radius: 999px;
+    }
+
+    .comm-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .comm-card:hover {
+      border-color: #C9C4B8;
+      transform: translateY(-1px);
+    }
+
+    .comm-card.active {
+      border-color: var(--green-dark);
+      box-shadow: 0 4px 14px rgba(30, 70, 52, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 8px;
+    }
+
+    .num-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #EFECE4;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .comm-card.active .num-badge {
+      background: var(--terracotta);
+      color: var(--surface-white);
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .card-location {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid #F3F1EB;
+    }
+
+    .card-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--green-mid);
+    }
+
+    .comm-card.active .card-tag {
+      color: var(--terracotta);
+    }
+
+    .card-arrow {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+
+    .comm-card:hover .card-arrow {
+      transform: translateX(3px);
+      color: var(--green-dark);
+    }
+
+    .respect-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Coluna direita: Mapa Fixo */
+    .map-wrapper {
+      position: sticky;
+      top: 20px;
+      height: calc(100vh - 210px);
+      min-height: 520px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background: #DCE4D5;
+      box-shadow: var(--shadow-card);
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: #DCE4D5;
+    }
+
+    /* Estilo suave nos tiles para harmonizar com o verde sálvia do Figma */
+    .leaflet-tile-pane {
+      filter: sepia(14%) saturate(75%) hue-rotate(48deg) brightness(98%) contrast(94%);
+    }
+
+    .leaflet-control-zoom,
+    .leaflet-control-attribution {
+      display: none !important;
+    }
+
+    /* Sobreposições flutuantes do mapa (estilo Figma) */
+    .map-top-pill {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 600;
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-float);
+    }
+
+    .map-top-pill svg {
+      color: var(--green-dark);
+    }
+
+    .map-right-controls {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .compass-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .zoom-group {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .map-ctrl-btn {
+      width: 36px;
+      height: 36px;
+      background: var(--surface-white);
+      border: none;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-primary);
+      font-size: 17px;
+      font-weight: 500;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s;
+    }
+
+    .map-ctrl-btn:last-child {
+      border-bottom: none;
+    }
+
+    .map-ctrl-btn:hover {
+      background: var(--bg-cream);
+      color: var(--green-dark);
+    }
+
+    .map-bottom-left {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      z-index: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .pa-watermark {
+      font-size: 34px;
+      font-weight: 700;
+      color: rgba(31, 45, 39, 0.35);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      margin-bottom: 2px;
+      pointer-events: none;
+    }
+
+    .layers-pill {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 7px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-float);
+      cursor: pointer;
+    }
+
+    .legend-pill {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-float);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-dark);
+    }
+
+    .map-caption {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Marcador circular verde escuro com halo translúcido (igual ao Figma) */
+    .figma-marker-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+    }
+
+    .figma-marker-halo {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(30, 70, 52, 0.16);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .figma-marker-core {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green-dark);
+      border: 2.5px solid var(--surface-white);
+      color: var(--surface-white);
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .figma-marker-wrap.selected .figma-marker-halo {
+      background: rgba(158, 71, 42, 0.22);
+      transform: scale(1.15);
+    }
+
+    .figma-marker-wrap.selected .figma-marker-core {
+      background: var(--terracotta);
+      transform: scale(1.08);
+    }
+
+    /* Modal de Ficha Completa da Comunidade */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 34, 30, 0.5);
+      backdrop-filter: blur(3px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 18px;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .modal-loc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background: var(--bg-cream);
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .info-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .info-box span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .info-box strong {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .modal-section {
+      margin-bottom: 16px;
+    }
+
+    .modal-section h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .modal-section p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .culture-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .culture-pill {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .modal-source {
+      margin-top: 16px;
+      padding: 10px 14px;
+      background: #F4F2EC;
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Chatbot flutuante discreto */
+    .chat-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 26px;
+      z-index: 1500;
+      background: var(--green-dark);
+      color: var(--surface-white);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(30, 70, 52, 0.28);
+      transition: background 0.2s;
+    }
+
+    .chat-fab:hover {
+      background: var(--green-mid);
+    }
+
+    .chat-panel {
+      position: fixed;
+      bottom: 76px;
+      right: 26px;
+      z-index: 1500;
+      width: 330px;
+      max-width: calc(100vw - 32px);
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-panel.open {
+      display: flex;
+    }
+
+    .chat-head {
+      background: var(--green-dark);
+      color: var(--surface-white);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .chat-body {
+      height: 230px;
+      overflow-y: auto;
+      padding: 12px;
+      background: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chat-msg {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      max-width: 86%;
+    }
+
+    .chat-msg.bot {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      align-self: flex-start;
+    }
+
+    .chat-msg.user {
+      background: var(--green-dark);
+      color: var(--surface-white);
+      align-self: flex-end;
+    }
+
+    .chat-chips {
+      padding: 8px 12px;
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chat-form {
+      display: flex;
+      border-top: 1px solid var(--border-light);
+      background: var(--surface-white);
+    }
+
+    .chat-form input {
+      flex: 1;
+      border: none;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .chat-form button {
+      background: var(--green-dark);
+      color: var(--surface-white);
+      border: none;
+      padding: 0 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Rodapé minimalista igual ao Figma */
+    .bottom-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+
+    @media (max-width: 920px) {
+      .app-shell {
+        padding: 20px 16px;
+      }
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      .left-column {
+        height: auto;
+        min-height: 0;
+      }
+      .map-wrapper {
+        position: relative;
+        top: 0;
+        height: 430px;
+        min-height: 430px;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Cabeçalho -->
+    <header class="top-header">
+      <div>
+        <div class="kicker">TERRITÓRIOS VIVOS, HISTÓRIAS CONECTADAS</div>
+        <h1 class="main-title">Cada comunidade, uma história no mapa.</h1>
+        <p class="subtitle">Conheça comunidades tradicionais e quilombolas, seus territórios, saberes e modos de viver.</p>
+      </div>
+      <div class="region-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+          <line x1="8" y1="2" x2="8" y2="18"></line>
+          <line x1="16" y1="6" x2="16" y2="22"></line>
+        </svg>
+        Pará, Brasil
+      </div>
+    </header>
+
+    <!-- Barra de busca e filtros -->
+    <div class="filter-bar">
+      <div class="search-wrapper">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Busque por comunidade, povo ou município"
+          oninput="applyFilters()"
+        />
+      </div>
+
+      <select id="municipioSelect" class="filter-select" onchange="applyFilters()">
+        <option value="todos">Todos os municípios</option>
+        <option value="Abaetetuba, PA">Abaetetuba, PA</option>
+        <option value="Abaetetuba / Moju, PA">Abaetetuba / Moju, PA</option>
+        <option value="Cametá, PA">Cametá, PA</option>
+        <option value="Igarapé-Miri, PA">Igarapé-Miri, PA</option>
+      </select>
+
+      <select id="povoSelect" class="filter-select" onchange="applyFilters()">
+        <option value="todos">Todos os povos</option>
+        <option value="Quilombola">Comunidades Quilombolas</option>
+        <option value="Quilombola Ribeirinha">Quilombola Ribeirinha (Ilhas)</option>
+        <option value="Tradicional">Comunidades Tradicionais</option>
+      </select>
+
+      <button class="filter-btn" onclick="resetFilters()" title="Limpar filtros e centralizar mapa">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="7" y1="12" x2="17" y2="12"></line>
+          <line x1="10" y1="18" x2="14" y2="18"></line>
+        </svg>
+        Filtros
+      </button>
+    </div>
+
+    <!-- Conteúdo: Cards à esquerda + Mapa fixo à direita -->
+    <main class="content-grid">
+      <section class="left-column">
+        <div class="list-header">
+          <h2>Comunidades</h2>
+          <span class="count-pill" id="countBadge">07</span>
+        </div>
+        <div class="list-subbar">
+          <span id="showingText">Exibindo 7 territórios no mapa</span>
+          <button class="sort-btn" id="sortBtn" onclick="toggleSort()">A–Z ↓</button>
+        </div>
+
+        <div class="cards-scroll" id="cardsContainer"></div>
+
+        <div class="respect-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>Conheça com respeito. Visitas devem ser combinadas com cada comunidade.</span>
+        </div>
+      </section>
+
+      <!-- Mapa Fixo à Direita -->
+      <section class="map-wrapper">
+        <div class="map-top-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span id="mapPillText">7 comunidades mapeadas</span>
+        </div>
+
+        <div class="map-right-controls">
+          <div class="compass-badge">
+            <span>N</span>
+            <span>↑</span>
+          </div>
+          <div class="zoom-group">
+            <button class="map-ctrl-btn" onclick="map.zoomIn()" title="Aproximar">+</button>
+            <button class="map-ctrl-btn" onclick="map.zoomOut()" title="Afastar">−</button>
+            <button class="map-ctrl-btn" onclick="resetMapView()" title="Centralizar Baixo Tocantins">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="7"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <line x1="12" y1="2" x2="12" y2="5"></line>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="5" y2="12"></line>
+                <line x1="19" y1="12" x2="22" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="map-bottom-left">
+          <div class="pa-watermark">PA</div>
+          <button class="layers-pill" onclick="switchBaseMap()" title="Alternar estilo do mapa">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            Camadas
+          </button>
+          <div class="legend-pill">
+            <span class="legend-dot"></span>
+            Comunidade
+          </div>
+          <span class="map-caption">Mapa interativo &bull; Baixo Tocantins, Pará</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bottom-footer">
+      <span class="footer-brand">afromap</span>
+      <span>Baixo Tocantins &bull; Projeto Informática — Mapeamento Cultural e Territorial</span>
+    </footer>
+  </div>
+
+  <!-- Modal de Ficha da Comunidade -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card" id="modalContent"></div>
+  </div>
+
+  <!-- Chatbot Flutuante -->
+  <button class="chat-fab" onclick="toggleChat()">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    Assistente Afromap
+  </button>
+
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-head">
+      <span>Assistente Afromap</span>
+      <button onclick="toggleChat()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">&times;</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg bot">
+        Olá! Pergunte sobre <strong>Caeté</strong>, <strong>Jenipaúba</strong>, <strong>Piratuba</strong>, <strong>Bom Remédio</strong> ou peça para listar as comunidades no mapa.
+      </div>
+    </div>
+    <div class="chat-chips">
+      <button class="chip-btn" onclick="quickAsk('Caeté')">Caeté</button>
+      <button class="chip-btn" onclick="quickAsk('Jenipaúba')">Jenipaúba</button>
+      <button class="chip-btn" onclick="quickAsk('Piratuba')">Piratuba</button>
+      <button class="chip-btn" onclick="quickAsk('Bom Remédio')">Bom Remédio</button>
+    </div>
+    <div class="chat-form">
+      <input type="text" id="chatInput" placeholder="Digite uma comunidade ou dúvida..." onkeydown="if(event.key==='Enter') handleChat()" />
+      <button onclick="handleChat()">Enviar</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Banco de dados unificado (sem numeração de grupos 1 a 9)
+    const comunidadesDB = [
+      {
+        id: 1,
+        nome: "Comunidade Quilombola do Caeté",
+        municipio: "Abaetetuba / Moju, PA",
+        povo: "Quilombola",
+        coords: [-1.815, -48.845],
+        resumoCurto: "Território titulado no Ramal do Caeté, com forte resistência cultural, capoeira e agricultura familiar.",
+        tagRodape: "Cultura e resistência",
+        territorio: "Ramal do Caeté — 1.345,3062 ha (Abaetetuba e Moju)",
+        titulacao: "Titulado pelo ITERPA em 06/03/2018",
+        familias: "Famílias reconhecidas na propriedade coletiva do Ramal do Caeté",
+        lideranca: "Valdir Santos (Presidente da Associação de Moradores em 2025) e Associação da Comunidade Remanescente de Quilombo do Caeté",
+        historia: "Localizada na zona rural a cerca de 28 km da sede de Abaetetuba, a Vila/Ramal do Caeté conquistou o reconhecimento identitário e a titulação coletiva em 2018. Em 2025, a mobilização comunitária também resultou na inauguração da arena esportiva 'Ampliando horizontes no Caeté'.",
+        cultura: "Forte identidade afro-brasileira marcada por tradições religiosas, rodas de capoeira, agricultura familiar, solidariedade comunitária e ações educativas e esportivas.",
+        saberes: ["Capoeira", "Agricultura familiar", "Tradições religiosas", "Vivência solidária"],
+        fonte: "Comissão Pró-Índio (Ramal do Caeté) e Prefeitura Municipal de Abaetetuba (2025)."
+      },
+      {
+        id: 2,
+        nome: "Comunidade do Rio Jenipaúba / Genipaúba",
+        municipio: "Abaetetuba, PA",
+        povo: "Quilombola Ribeirinha",
+        coords: [-1.725, -48.945],
+        resumoCurto: "Comunidade insular de várzea com acesso fluvial, ladainha antiga em latim e artesanato de biojóias.",
+        tagRodape: "Rios e memórias",
+        territorio: "Integra o Território Quilombola Ilhas de Abaetetuba (9.076,1909 ha no conjunto)",
+        titulacao: "Titulado pelo ITERPA em 05/06/2002 (dentro das Ilhas de Abaetetuba)",
+        familias: "Aprox. 2.000 famílias no conjunto coletivo das Ilhas de Abaetetuba (INCRA, 2025)",
+        lideranca: "ARQUIA (Associação das Ilhas) e Juci do Jenipaúba (Presidenta da Associação de Mulheres Artesãs Quilombolas do Rio Jenipaúba)",
+        historia: "Formada desde meados do século XIX e batizada pela abundância de jenipapeiros, tem acesso fluvial de cerca de 20 minutos de rabeta pelos rios Maratauíra e Abaeté. Possui trajetória histórica de mobilização por escola comunitária (1998), criação da ARQUIA (2001), energia elétrica e protocolo de consulta prévia.",
+        cultura: "Preserva a 'ladainha antiga' rezada em latim nos festejos de São João e no mês mariano (padroeiro Sagrado Coração de Jesus), além de pesca, extração de açaí, casa de farinha, plantas medicinais, biojóias de sementes e papel de fibras naturais.",
+        saberes: ["Ladainha antiga em latim", "Biojóias e fibras naturais", "Manejo de açaí e farinha", "Protocolo de consulta"],
+        fonte: "Comissão Pró-Índio, Museu Paraense Emílio Goeldi (Azevedo, 2025), Mapa Cultural do Pará e IBGE."
+      },
+      {
+        id: 3,
+        nome: "Comunidade Quilombola Piratuba",
+        municipio: "Abaetetuba, PA",
+        povo: "Quilombola",
+        coords: [-1.765, -48.895],
+        resumoCurto: "Histórias, festejos religiosos e saberes tradicionais construídos às margens das águas de Abaetetuba.",
+        tagRodape: "Rios e memórias",
+        territorio: "Região rural e ribeirinha de Abaetetuba, PA",
+        titulacao: "Território tradicional reconhecido no Baixo Tocantins",
+        familias: "Organização familiar comunitária tradicional",
+        lideranca: "Associação Comunitária e lideranças locais de Piratuba",
+        historia: "Comunidade histórica de Abaetetuba constituída por famílias afro-amazônicas que mantêm laços de parentesco, trabalho coletivo na roça e forte vínculo com os igarapés e rios da região.",
+        cultura: "Celebrações religiosas tradicionais, mutirões comunitários, produção artesanal de farinha de mandioca, extrativismo do açaí e transmissão oral das memórias dos mais velhos.",
+        saberes: ["Produção de farinha", "Extrativismo do açaí", "Festejos comunitários", "Memória oral"],
+        fonte: "Levantamento de campo — Projeto AfroMap Baixo Tocantins."
+      },
+      {
+        id: 4,
+        nome: "Quilombo Bom Remédio",
+        municipio: "Abaetetuba, PA",
+        povo: "Quilombola",
+        coords: [-1.845, -48.875],
+        resumoCurto: "Território de resistência quilombola, medicina tradicional com ervas da floresta e agricultura familiar.",
+        tagRodape: "Saberes da floresta",
+        territorio: "Zona rural de Abaetetuba, Baixo Tocantins - PA",
+        titulacao: "Comunidade Remanescente de Quilombo certificada",
+        familias: "Famílias quilombolas organizadas em associação",
+        lideranca: "Associação Quilombola de Bom Remédio e lideranças comunitárias",
+        historia: "O Quilombo Bom Remédio tem sua história ligada à ocupação ancestral e à defesa do território rural de Abaetetuba, destacando-se pelo protagonismo comunitário e preservação ambiental.",
+        cultura: "Uso tradicional de plantas medicinais, garrafadas e ervas nativas, roçados familiares, culinária regional à base de mandioca e festividades culturais afro-paraenses.",
+        saberes: ["Plantas medicinais", "Agricultura familiar", "Culinária quilombola", "Defesa territorial"],
+        fonte: "Levantamento de campo — Projeto AfroMap Baixo Tocantins."
+      },
+      {
+        id: 5,
+        nome: "Comunidade do Rio",
+        municipio: "Abaetetuba, PA",
+        povo: "Tradicional",
+        coords: [-1.715, -48.880],
+        resumoCurto: "Histórias e saberes que seguem o ritmo das águas e das marés do Baixo Tocantins.",
+        tagRodape: "Rios e memórias",
+        territorio: "Ilhas e margens fluviais de Abaetetuba, PA",
+        titulacao: "Território tradicional ribeirinho",
+        familias: "Comunidade ribeirinha familiar",
+        lideranca: "Representantes comunitários locais",
+        historia: "Comunidade moldada pela dinâmica dos rios e furos do estuário do Tocantins, onde a navegação, a pesca e o manejo das várzeas organizam o cotidiano.",
+        cultura: "Pesca artesanal, construção de embarcações, manejo sustentável de açaizais e celebrações religiosas fluviais.",
+        saberes: ["Pesca artesanal", "Manejo de várzea", "Cultura fluvial"],
+        fonte: "Prototipagem territorial AfroMap."
+      },
+      {
+        id: 6,
+        nome: "Comunidade da Mata",
+        municipio: "Cametá, PA",
+        povo: "Quilombola",
+        coords: [-2.242, -49.495],
+        resumoCurto: "Saberes da floresta e tradições compartilhadas entre gerações no município de Cametá.",
+        tagRodape: "Saberes da floresta",
+        territorio: "Zona rural e quilombola de Cametá, PA",
+        titulacao: "Território quilombola no Baixo Tocantins",
+        familias: "Famílias tradicionais cametaenses",
+        lideranca: "Associação de Moradores e Quilombolas local",
+        historia: "Situada em Cametá, um dos principais polos históricos de resistência negra e cabocla do Pará, preserva sistemas agroflorestais e laços de solidariedade.",
+        cultura: "Samba de cacete, banguê, coleta de frutos da floresta, roça de mandioca e festividades de santos padroeiros.",
+        saberes: ["Samba de cacete", "Agrofloresta", "Tradição oral"],
+        fonte: "Prototipagem territorial AfroMap."
+      },
+      {
+        id: 7,
+        nome: "Comunidade do Sol",
+        municipio: "Igarapé-Miri, PA",
+        povo: "Tradicional",
+        coords: [-1.975, -48.960],
+        resumoCurto: "Um território de encontros, cultura, produção de açaí e pertencimento comunitário.",
+        tagRodape: "Cultura e território",
+        territorio: "Igarapé-Miri, Baixo Tocantins - PA",
+        titulacao: "Território tradicional do Baixo Tocantins",
+        familias: "Famílias extrativistas e agricultoras",
+        lideranca: "Associação comunitária local",
+        historia: "Localizada em Igarapé-Miri, referência na cultura do açaí e na sociabilidade ribeirinha e quilombola do Baixo Tocantins.",
+        cultura: "Festivais culturais, mutirões de colheita, culinária tradicional e preservação das áreas de várzea.",
+        saberes: ["Cultura do açaí", "Festivais locais", "Sociabilidade comunitária"],
+        fonte: "Prototipagem territorial AfroMap."
+      }
+    ];
+
+    let selectedId = 1;
+    let sortAsc = false;
+    let baseLayerIndex = 0;
+
+    // Inicializa o mapa centralizado no Baixo Tocantins (Abaetetuba / Igarapé-Miri / Cametá)
+    const defaultCenter = [-1.88, -49.05];
+    const defaultZoom = 9;
+
+    const map = L.map('map', {
+      center: defaultCenter,
+      zoom: defaultZoom,
+      zoomControl: false,
+      attributionControl: false
+    });
+
+    const tileLayers = [
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        subdomains: 'abcd',
+        maxZoom: 18
+      }),
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18
+      })
+    ];
+
+    tileLayers[0].addTo(map);
+
+    function switchBaseMap() {
+      map.removeLayer(tileLayers[baseLayerIndex]);
+      baseLayerIndex = (baseLayerIndex + 1) % tileLayers.length;
+      tileLayers[baseLayerIndex].addTo(map);
+    }
+
+    let markersById = {};
+
+    function createFigmaIcon(num, isSelected) {
+      return L.divIcon({
+        className: '',
+        html: `
+          <div class="figma-marker-wrap ${isSelected ? 'selected' : ''}">
+            <div class="figma-marker-halo"></div>
+            <div class="figma-marker-core">${num}</div>
+          </div>
+        `,
+        iconSize: [44, 44],
+        iconAnchor: [22, 22]
+      });
+    }
+
+    function renderUI(items) {
+      const container = document.getElementById('cardsContainer');
+      container.innerHTML = '';
+
+      // Atualiza contadores
+      const padded = String(items.length).padStart(2, '0');
+      document.getElementById('countBadge').textContent = padded;
+      document.getElementById('showingText').textContent =
+        `Exibindo ${items.length} ${items.length === 1 ? 'território' : 'territórios'} no mapa`;
+      document.getElementById('mapPillText').textContent =
+        `${items.length} ${items.length === 1 ? 'comunidade mapeada' : 'comunidades mapeadas'}`;
+
+      // Limpa marcadores anteriores
+      Object.values(markersById).forEach(m => map.removeLayer(m));
+      markersById = {};
+
+      items.forEach((item, index) => {
+        const displayNum = index + 1;
+        const isSelected = item.id === selectedId;
+
+        // Cria card à esquerda
+        const card = document.createElement('article');
+        card.className = 'comm-card' + (isSelected ? ' active' : '');
+        card.id = `comm-card-${item.id}`;
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="num-badge">${displayNum}</span>
+            <h3 class="card-title">${item.nome}</h3>
+          </div>
+          <div class="card-location">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>${item.municipio}</span>
+          </div>
+          <p class="card-desc">${item.resumoCurto}</p>
+          <div class="card-footer">
+            <span class="card-tag">${item.tagRodape}</span>
+            <span class="card-arrow" title="Abrir ficha completa">→</span>
+          </div>
+        `;
+
+        card.onclick = (e) => {
+          selectCommunity(item.id, true);
+          if (e.target.closest('.card-footer')) {
+            openModal(item.id);
+          }
+        };
+
+        container.appendChild(card);
+
+        // Cria marcador circular no mapa
+        const marker = L.marker(item.coords, {
+          icon: createFigmaIcon(displayNum, isSelected)
+        }).addTo(map);
+
+        marker.on('click', () => {
+          selectCommunity(item.id, false);
+          openModal(item.id);
+        });
+
+        markersById[item.id] = marker;
+      });
+    }
+
+    function getFilteredList() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const mun = document.getElementById('municipioSelect').value;
+      const povo = document.getElementById('povoSelect').value;
+
+      let filtered = comunidadesDB.filter(item => {
+        const matchMun = mun === 'todos' || item.municipio === mun;
+        const matchPovo = povo === 'todos' || item.povo === povo;
+        const matchQuery =
+          !q ||
+          item.nome.toLowerCase().includes(q) ||
+          item.municipio.toLowerCase().includes(q) ||
+          item.povo.toLowerCase().includes(q) ||
+          item.resumoCurto.toLowerCase().includes(q) ||
+          item.lideranca.toLowerCase().includes(q);
+        return matchMun && matchPovo && matchQuery;
+      });
+
+      if (sortAsc) {
+        filtered = [...filtered].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+      }
+
+      return filtered;
+    }
+
+    function applyFilters() {
+      const list = getFilteredList();
+      if (list.length > 0 && !list.some(i => i.id === selectedId)) {
+        selectedId = list[0].id;
+      }
+      renderUI(list);
+    }
+
+    function toggleSort() {
+      sortAsc = !sortAsc;
+      document.getElementById('sortBtn').textContent = sortAsc ? 'A–Z ↑' : 'A–Z ↓';
+      applyFilters();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('municipioSelect').value = 'todos';
+      document.getElementById('povoSelect').value = 'todos';
+      sortAsc = false;
+      document.getElementById('sortBtn').textContent = 'A–Z ↓';
+      selectedId = 1;
+      applyFilters();
+      resetMapView();
+    }
+
+    function resetMapView() {
+      map.flyTo(defaultCenter, defaultZoom, { duration: 0.9 });
+    }
+
+    function selectCommunity(id, flyTo) {
+      selectedId = id;
+      const list = getFilteredList();
+      renderUI(list);
+
+      const target = comunidadesDB.find(c => c.id === id);
+      if (target && flyTo) {
+        map.flyTo(target.coords, 11, { duration: 0.9 });
+      }
+    }
+
+    function openModal(id) {
+      const item = comunidadesDB.find(c => c.id === id);
+      if (!item) return;
+
+      const saberesHtml = item.saberes
+        .map(s => `<span class="culture-pill">${s}</span>`)
+        .join('');
+
+      document.getElementById('modalContent').innerHTML = `
+        <div class="modal-header">
+          <div>
+            <span class="modal-badge">${item.povo}</span>
+            <h2 class="modal-title">${item.nome}</h2>
+            <div class="modal-loc">${item.municipio}</div>
+          </div>
+          <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <span>Território &amp; Área</span>
+            <strong>${item.territorio}</strong>
+          </div>
+          <div class="info-box">
+            <span>Titulação / Situação</span>
+            <strong>${item.titulacao}</strong>
+          </div>
+          <div class="info-box">
+            <span>Famílias</span>
+            <strong>${item.familias}</strong>
+          </div>
+          <div class="info-box">
+            <span>Liderança &amp; Organização</span>
+            <strong>${item.lideranca}</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4>História e Memória</h4>
+          <p>${item.historia}</p>
+        </div>
+
+        <div class="modal-section">
+          <h4>Cultura, Natureza e Modos de Viver</h4>
+          <p>${item.cultura}</p>
+          <div class="culture-pills">${saberesHtml}</div>
+        </div>
+
+        <div class="modal-source">
+          <strong>Referência e Fonte:</strong> ${item.fonte}
+        </div>
+      `;
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    // Chatbot
+    function toggleChat() {
+      document.getElementById('chatPanel').classList.toggle('open');
+    }
+
+    function addChatMsg(html, sender) {
+      const body = document.getElementById('chatBody');
+      const div = document.createElement('div');
+      div.className = `chat-msg ${sender}`;
+      div.innerHTML = html;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function quickAsk(text) {
+      document.getElementById('chatInput').value = text;
+      handleChat();
+    }
+
+    function handleChat() {
+      const input = document.getElementById('chatInput');
+      const raw = input.value.trim();
+      if (!raw) return;
+
+      addChatMsg(raw, 'user');
+      input.value = '';
+
+      const q = raw.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      let reply = '';
+
+      if (q.includes('caete')) {
+        selectCommunity(1, true);
+        reply = '<strong>Comunidade Quilombola do Caeté</strong> (Abaetetuba/Moju): território de 1.345,3062 ha titulado pelo ITERPA em 2018. Destaca-se pela capoeira, agricultura familiar e pela arena esportiva inaugurada em 2025.';
+      } else if (q.includes('jenipauba') || q.includes('genipauba')) {
+        selectCommunity(2, true);
+        reply = '<strong>Comunidade do Rio Jenipaúba / Genipaúba</strong> (Ilhas de Abaetetuba): acesso fluvial pelos rios Maratauíra e Abaeté (~20 min de rabeta), titulada em 2002, conhecida pela ladainha antiga em latim e biojóias.';
+      } else if (q.includes('piratuba')) {
+        selectCommunity(3, true);
+        reply = '<strong>Comunidade Quilombola Piratuba</strong> (Abaetetuba): comunidade tradicional marcada pelos festejos religiosos, produção de farinha e saberes ribeirinhos.';
+      } else if (q.includes('bom remedio')) {
+        selectCommunity(4, true);
+        reply = '<strong>Quilombo Bom Remédio</strong> (Abaetetuba): referência em medicina tradicional com ervas da floresta, agricultura familiar e resistência quilombola.';
+      } else if (q.includes('listar') || q.includes('todas') || q.includes('comunidades')) {
+        reply = comunidadesDB.map((c, i) => `${i + 1}. <strong>${c.nome}</strong> (${c.municipio})`).join('<br>');
+      } else {
+        reply = 'Posso localizar qualquer comunidade no mapa. Experimente digitar <em>Caeté</em>, <em>Jenipaúba</em>, <em>Piratuba</em>, <em>Bom Remédio</em> ou <em>Listar comunidades</em>.';
+      }
+
+      setTimeout(() => addChatMsg(reply, 'bot'), 220);
+    }
+
+    // Garante que o mapa renderize sem áreas cinzas ao abrir ou redimensionar
+    window.addEventListener('load', () => {
+      applyFilters();
+      setTimeout(() => map.invalidateSize(), 150);
+    });
+
+    window.addEventListener('resize', () => {
+      map.invalidateSize();
+    });
+
+    applyFilters();
+  </script>
+</body>
+</html>
