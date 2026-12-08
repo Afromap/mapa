@@ -21,6 +21,7 @@
       --text-secondary: #5C6B64;
       --text-muted: #7F8E87;
       --border-light: #E6E3DA;
+      --border-accent: rgba(30, 70, 52, 0.22);
       --shadow-card: 0 2px 10px rgba(31, 45, 39, 0.04);
       --shadow-float: 0 4px 16px rgba(31, 45, 39, 0.08);
     }
@@ -50,12 +51,27 @@
       flex: 1;
     }
 
+    /* Cabeçalho com detalhe sutil de filete e canto na borda */
     .top-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 20px;
       margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+      position: relative;
+    }
+
+    .top-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 88px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--terracotta), var(--green-dark));
+      border-radius: 2px;
     }
 
     .kicker {
@@ -89,7 +105,11 @@
       font-size: 13px;
       font-weight: 500;
       color: var(--text-secondary);
-      padding-top: 18px;
+      padding: 7px 12px;
+      margin-top: 10px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 12px 4px 12px 4px;
       white-space: nowrap;
     }
 
@@ -97,6 +117,7 @@
       color: var(--terracotta);
     }
 
+    /* Barra de filtros horizontal */
     .filter-bar {
       display: flex;
       align-items: center;
@@ -126,7 +147,7 @@
       padding: 0 14px 0 40px;
       background: var(--surface-white);
       border: 1px solid var(--border-light);
-      border-radius: 10px;
+      border-radius: 12px 6px 12px 6px;
       font-size: 13.5px;
       color: var(--text-primary);
       outline: none;
@@ -147,7 +168,7 @@
       padding: 0 16px;
       background: var(--surface-white);
       border: 1px solid var(--border-light);
-      border-radius: 10px;
+      border-radius: 12px 6px 12px 6px;
       font-size: 13.5px;
       font-weight: 500;
       color: var(--text-primary);
@@ -171,7 +192,7 @@
     }
 
     .filter-select:hover, .filter-btn:hover {
-      border-color: #CFCBC0;
+      border-color: var(--border-accent);
       background-color: #FCFBF8;
     }
 
@@ -186,7 +207,7 @@
     .left-column {
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 210px);
+      height: calc(100vh - 220px);
       min-height: 520px;
     }
 
@@ -204,8 +225,9 @@
     }
 
     .count-pill {
-      background: #EFECE4;
-      color: var(--text-secondary);
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid rgba(30, 70, 52, 0.16);
       font-size: 11.5px;
       font-weight: 700;
       padding: 3px 9px;
@@ -255,24 +277,51 @@
       border-radius: 999px;
     }
 
+    /* Cartão com detalhe ornamental sutil na borda */
     .comm-card {
+      position: relative;
       background: var(--surface-white);
       border: 1px solid var(--border-light);
-      border-radius: 14px;
+      border-left: 3px solid rgba(30, 70, 52, 0.28);
+      border-radius: 16px 6px 16px 6px;
       padding: 16px;
       box-shadow: var(--shadow-card);
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
+    .comm-card::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 10px;
+      height: 10px;
+      border-top: 1.5px solid rgba(158, 71, 42, 0.25);
+      border-right: 1.5px solid rgba(158, 71, 42, 0.25);
+      border-top-right-radius: 3px;
+      pointer-events: none;
+      transition: border-color 0.2s;
+    }
+
     .comm-card:hover {
-      border-color: #C9C4B8;
+      border-color: var(--border-accent);
+      border-left-color: var(--green-mid);
       transform: translateY(-1px);
+    }
+
+    .comm-card:hover::before {
+      border-color: var(--terracotta);
     }
 
     .comm-card.active {
       border-color: var(--green-dark);
+      border-left: 3px solid var(--terracotta);
       box-shadow: 0 4px 14px rgba(30, 70, 52, 0.1);
+    }
+
+    .comm-card.active::before {
+      border-color: var(--terracotta);
     }
 
     .card-top {
@@ -288,6 +337,7 @@
       border-radius: 50%;
       background: #EFECE4;
       color: var(--text-secondary);
+      border: 1px solid rgba(31, 45, 39, 0.08);
       font-size: 12px;
       font-weight: 700;
       display: grid;
@@ -298,6 +348,7 @@
 
     .comm-card.active .num-badge {
       background: var(--terracotta);
+      border-color: var(--terracotta);
       color: var(--surface-white);
     }
 
@@ -329,7 +380,7 @@
       justify-content: space-between;
       align-items: center;
       padding-top: 8px;
-      border-top: 1px solid #F3F1EB;
+      border-top: 1px dashed #E6E2D8;
     }
 
     .card-tag {
@@ -356,7 +407,8 @@
 
     .respect-note {
       margin-top: 12px;
-      padding-top: 10px;
+      padding: 10px 12px 0;
+      border-top: 1px dashed var(--border-light);
       display: flex;
       align-items: flex-start;
       gap: 8px;
@@ -365,14 +417,17 @@
       line-height: 1.4;
     }
 
+    /* Moldura do mapa com detalhe discreto na borda */
     .map-wrapper {
       position: sticky;
       top: 20px;
-      height: calc(100vh - 210px);
+      height: calc(100vh - 220px);
       min-height: 520px;
-      border-radius: 18px;
+      border-radius: 22px 8px 22px 8px;
       overflow: hidden;
       border: 1px solid var(--border-light);
+      outline: 2px solid rgba(30, 70, 52, 0.08);
+      outline-offset: -5px;
       background: #DCE4D5;
       box-shadow: var(--shadow-card);
     }
@@ -540,9 +595,10 @@
       font-size: 10.5px;
       color: var(--text-secondary);
       margin-top: 2px;
-      background: rgba(250, 248, 243, 0.85);
-      padding: 2px 6px;
-      border-radius: 6px;
+      background: rgba(250, 248, 243, 0.88);
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(230, 227, 218, 0.8);
     }
 
     .figma-marker-wrap {
@@ -607,7 +663,8 @@
     .modal-card {
       background: var(--surface-white);
       border: 1px solid var(--border-light);
-      border-radius: 18px;
+      border-top: 3px solid var(--green-dark);
+      border-radius: 20px 8px 20px 8px;
       max-width: 740px;
       width: 100%;
       max-height: 88vh;
@@ -630,6 +687,7 @@
       display: inline-block;
       background: var(--green-soft);
       color: var(--green-dark);
+      border: 1px solid rgba(30, 70, 52, 0.14);
       font-size: 11.5px;
       font-weight: 700;
       padding: 4px 10px;
@@ -671,7 +729,8 @@
     .info-box {
       background: var(--bg-cream);
       border: 1px solid var(--border-light);
-      border-radius: 12px;
+      border-left: 2.5px solid var(--terracotta);
+      border-radius: 12px 6px 12px 6px;
       padding: 12px 14px;
     }
 
@@ -719,6 +778,7 @@
     .culture-pill {
       background: var(--green-soft);
       color: var(--green-dark);
+      border: 1px solid rgba(30, 70, 52, 0.12);
       font-size: 12px;
       font-weight: 600;
       padding: 5px 11px;
@@ -729,7 +789,8 @@
       margin-top: 16px;
       padding: 12px 14px;
       background: #F4F2EC;
-      border-radius: 10px;
+      border: 1px dashed #D8D3C6;
+      border-radius: 12px;
       font-size: 12px;
       color: var(--text-secondary);
       line-height: 1.5;
@@ -745,7 +806,8 @@
     .ref-item {
       background: var(--bg-cream);
       border: 1px solid var(--border-light);
-      border-radius: 12px;
+      border-left: 2.5px solid var(--green-mid);
+      border-radius: 12px 6px 12px 6px;
       padding: 12px 14px;
       font-size: 12.5px;
       color: var(--text-secondary);
@@ -764,6 +826,7 @@
       margin-top: 4px;
     }
 
+    /* Chatbot flutuante e painel mais completo */
     .chat-fab {
       position: fixed;
       bottom: 22px;
@@ -771,7 +834,7 @@
       z-index: 1500;
       background: var(--green-dark);
       color: var(--surface-white);
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
       padding: 11px 18px;
       font-size: 13px;
@@ -793,11 +856,12 @@
       bottom: 76px;
       right: 26px;
       z-index: 1500;
-      width: 330px;
+      width: 365px;
       max-width: calc(100vw - 32px);
       background: var(--surface-white);
       border: 1px solid var(--border-light);
-      border-radius: 16px;
+      border-top: 3px solid var(--terracotta);
+      border-radius: 18px 8px 18px 8px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
       display: none;
       flex-direction: column;
@@ -820,7 +884,7 @@
     }
 
     .chat-body {
-      height: 230px;
+      height: 270px;
       overflow-y: auto;
       padding: 12px;
       background: var(--bg-cream);
@@ -833,13 +897,14 @@
       padding: 9px 12px;
       border-radius: 12px;
       font-size: 12.5px;
-      line-height: 1.45;
-      max-width: 86%;
+      line-height: 1.48;
+      max-width: 90%;
     }
 
     .chat-msg.bot {
       background: var(--surface-white);
       border: 1px solid var(--border-light);
+      border-left: 2.5px solid var(--green-mid);
       color: var(--text-primary);
       align-self: flex-start;
     }
@@ -848,6 +913,25 @@
       background: var(--green-dark);
       color: var(--surface-white);
       align-self: flex-end;
+    }
+
+    .chat-action-link {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid rgba(30, 70, 52, 0.2);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chat-action-link:hover {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      border-color: rgba(158, 71, 42, 0.25);
     }
 
     .chat-chips {
@@ -862,12 +946,17 @@
     .chip-btn {
       background: var(--green-soft);
       color: var(--green-dark);
-      border: none;
+      border: 1px solid rgba(30, 70, 52, 0.12);
       border-radius: 999px;
       padding: 4px 10px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
     }
 
     .chat-form {
@@ -897,6 +986,7 @@
     .bottom-footer {
       margin-top: 18px;
       padding-top: 12px;
+      border-top: 1px solid var(--border-light);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -919,7 +1009,7 @@
       font-size: 12px;
       font-weight: 600;
       padding: 6px 12px;
-      border-radius: 999px;
+      border-radius: 10px 4px 10px 4px;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -1104,7 +1194,7 @@
     <div class="modal-card" id="modalContent"></div>
   </div>
 
-  <!-- Modal de Referências e Fontes (discreto, fora da área principal) -->
+  <!-- Modal de Referências e Fontes -->
   <div class="modal-backdrop" id="refModal" onclick="if(event.target===this) closeRefModal()">
     <div class="modal-card">
       <div class="modal-header">
@@ -1172,7 +1262,7 @@
     </div>
     <div class="chat-body" id="chatBody">
       <div class="chat-msg bot">
-        Olá! Pergunte sobre <strong>Caeté</strong>, <strong>Jenipaúba</strong>, <strong>Piratuba</strong>, <strong>Bom Remédio</strong> ou peça para listar as comunidades no mapa.
+        Olá! Pergunte sobre <strong>Caeté</strong>, <strong>Jenipaúba</strong>, <strong>Piratuba</strong>, <strong>Bom Remédio</strong>, lideranças, titulação, famílias, cultura, referências ou peça para <strong>listar comunidades</strong>.
       </div>
     </div>
     <div class="chat-chips">
@@ -1180,9 +1270,11 @@
       <button class="chip-btn" onclick="quickAsk('Jenipaúba')">Jenipaúba</button>
       <button class="chip-btn" onclick="quickAsk('Piratuba')">Piratuba</button>
       <button class="chip-btn" onclick="quickAsk('Bom Remédio')">Bom Remédio</button>
+      <button class="chip-btn" onclick="quickAsk('Listar comunidades')">Todas (7)</button>
+      <button class="chip-btn" onclick="quickAsk('Referências')">Referências</button>
     </div>
     <div class="chat-form">
-      <input type="text" id="chatInput" placeholder="Digite uma comunidade ou dúvida..." onkeydown="if(event.key==='Enter') handleChat()" />
+      <input type="text" id="chatInput" placeholder="Pergunte sobre território, liderança, cultura..." onkeydown="if(event.key==='Enter') handleChat()" />
       <button onclick="handleChat()">Enviar</button>
     </div>
   </div>
@@ -1340,11 +1432,11 @@
     });
 
     const tileLayers = [
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        subdomains: 'abcd',
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 18
       }),
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        subdomains: 'abcd',
         maxZoom: 18
       })
     ];
@@ -1416,16 +1508,13 @@
           </div>
         `;
 
-        card.onclick = (e) => {
+        card.onclick = () => {
           selectCommunity(item.id, true);
-          if (e.target.closest('.card-footer')) {
-            openModal(item.id);
-          }
+          openModal(item.id);
         };
 
         container.appendChild(card);
 
-        // Exemplo ilustrativo de área e percurso/referência no mapa
         const shapes = [];
         const circle = L.circle(item.coords, {
           radius: item.raioExemplo || 2400,
@@ -1599,6 +1688,7 @@
       document.getElementById('refModal').classList.remove('open');
     }
 
+    // Chatbot mais completo com busca em todos os campos e atalho para ficha
     function toggleChat() {
       document.getElementById('chatPanel').classList.toggle('open');
     }
@@ -1617,6 +1707,74 @@
       handleChat();
     }
 
+    function normalizeText(str) {
+      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function findBestCommunity(rawQuery) {
+      const q = normalizeText(rawQuery);
+      const aliases = [
+        { keys: ['caete', 'arena', 'valdir'], id: 1 },
+        { keys: ['jenipauba', 'genipauba', 'juci', 'maratauira', 'abaete', 'ladainha'], id: 2 },
+        { keys: ['piratuba', 'arquituba', 'pa-252', 'pa 252', 'igarape piratuba', 'estulano', 'wilma', 'reginaldo', 'nice'], id: 3 },
+        { keys: ['bom remedio', 'acacu', 'xingu', 'bacaba', 'protocolo'], id: 4 },
+        { keys: ['comunidade do rio', 'do rio', 'furos'], id: 5 },
+        { keys: ['comunidade da mata', 'da mata', 'cameta', 'samba de cacete'], id: 6 },
+        { keys: ['comunidade do sol', 'do sol', 'igarape-miri', 'igarape miri'], id: 7 }
+      ];
+
+      for (const entry of aliases) {
+        if (entry.keys.some(k => q.includes(k))) {
+          return comunidadesDB.find(c => c.id === entry.id);
+        }
+      }
+
+      const tokens = q.split(/\W+/).filter(t => t.length >= 4);
+      let best = null;
+      let bestScore = 0;
+
+      comunidadesDB.forEach(c => {
+        const hay = normalizeText([
+          c.nome, c.municipio, c.povo, c.territorio, c.titulacao,
+          c.familias, c.lideranca, c.historia, c.cultura, c.saberes.join(' '), c.fonte
+        ].join(' '));
+        let score = 0;
+        tokens.forEach(t => {
+          if (hay.includes(t)) score += 1;
+        });
+        if (score > bestScore) {
+          bestScore = score;
+          best = c;
+        }
+      });
+
+      return bestScore > 0 ? best : null;
+    }
+
+    function buildCommunityReply(c, q) {
+      let detalheExtra = '';
+      if (q.includes('lider') || q.includes('associac') || q.includes('presidente') || q.includes('quem')) {
+        detalheExtra = `<br><strong>Liderança:</strong> ${c.lideranca}`;
+      } else if (q.includes('titul') || q.includes('area') || q.includes('hectare') || q.includes('iterpa') || q.includes('territor')) {
+        detalheExtra = `<br><strong>Território:</strong> ${c.territorio}<br><strong>Titulação:</strong> ${c.titulacao}`;
+      } else if (q.includes('familia') || q.includes('populac') || q.includes('censo') || q.includes('morador')) {
+        detalheExtra = `<br><strong>Famílias / População:</strong> ${c.familias}`;
+      } else if (q.includes('cultur') || q.includes('festa') || q.includes('saber') || q.includes('tradica')) {
+        detalheExtra = `<br><strong>Cultura:</strong> ${c.cultura}`;
+      } else if (q.includes('fonte') || q.includes('referenc')) {
+        detalheExtra = `<br><strong>Fonte:</strong> ${c.fonte}`;
+      } else {
+        detalheExtra = `<br><strong>Território:</strong> ${c.territorio}<br><strong>Liderança:</strong> ${c.lideranca}`;
+      }
+
+      return `
+        <strong>${c.nome}</strong> (${c.municipio})<br>
+        ${c.resumoCurto}
+        ${detalheExtra}
+        <br><button class="chat-action-link" onclick="openModal(${c.id})">Abrir ficha completa</button>
+      `;
+    }
+
     function handleChat() {
       const input = document.getElementById('chatInput');
       const raw = input.value.trim();
@@ -1625,28 +1783,27 @@
       addChatMsg(raw, 'user');
       input.value = '';
 
-      const q = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const q = normalizeText(raw);
       let reply = '';
 
-      if (q.includes('caete')) {
-        selectCommunity(1, true);
-        reply = '<strong>Comunidade Quilombola do Caeté</strong> (Abaetetuba/Moju): território de 1.345,3062 ha titulado pelo ITERPA em 2018 (~28 km da sede). Destaca-se pela capoeira, agricultura familiar e pela arena esportiva inaugurada em 2025.';
-      } else if (q.includes('jenipauba') || q.includes('genipauba')) {
-        selectCommunity(2, true);
-        reply = '<strong>Comunidade do Rio Jenipaúba / Genipaúba</strong> (Ilhas de Abaetetuba): acesso fluvial pelos rios Maratauíra e Abaeté (~20 min de rabeta), titulada em 2002, conhecida pela ladainha antiga em latim e biojóias.';
-      } else if (q.includes('piratuba')) {
-        selectCommunity(3, true);
-        reply = '<strong>Comunidade Quilombola do Ramal do Piratuba</strong> (Abaetetuba): na PA-252 (~15–20 km da sede), às margens do Igarapé Piratuba, 959,8167 ha titulados em 2010, ARQUITUBA, festa de agosto e posto de saúde inaugurado em 2025.';
-      } else if (q.includes('bom remedio')) {
-        selectCommunity(4, true);
-        reply = '<strong>Comunidade Quilombola Nossa Senhora do Bom Remédio</strong> (Rio Açacu / Ilha Xingu, Abaetetuba): ~14 km do centro, 588,1670 ha titulados em 2002 (ARQUIA), mais de dois séculos de história, açaí, bacaba e Protocolo Comunitário (2020).';
-      } else if (q.includes('listar') || q.includes('todas') || q.includes('comunidades')) {
-        reply = comunidadesDB.map((c, i) => `${i + 1}. <strong>${c.nome}</strong> (${c.municipio})`).join('<br>');
+      if (q.includes('referenc') || q.includes('fonte') || q.includes('bibliograf')) {
+        reply = `As referências completas dos documentos (Piratuba, Bom Remédio, Caeté e Jenipaúba/Genipaúba) estão reunidas no modal do projeto.<br><button class="chat-action-link" onclick="openReferencesModal()">Abrir Referências e Fontes</button>`;
+      } else if (q.includes('listar') || q.includes('todas') || q.includes('quais sao') || q.includes('comunidades') || q.includes('quantas')) {
+        reply = `São <strong>7 comunidades</strong> cadastradas:<br>` +
+          comunidadesDB.map((c, i) => `${i + 1}. <strong>${c.nome}</strong> <em>(${c.municipio})</em>`).join('<br>');
+      } else if (q.includes('ajuda') || q.includes('como usar') || q.includes('o que voce faz')) {
+        reply = 'Você pode perguntar por uma comunidade (ex.: <em>Piratuba</em>, <em>Bom Remédio</em>, <em>Caeté</em>, <em>Jenipaúba</em>, <em>Cametá</em>) ou pedir <strong>liderança</strong>, <strong>titulação</strong>, <strong>famílias</strong>, <strong>cultura</strong>, <strong>listar comunidades</strong> ou <strong>referências</strong>.';
       } else {
-        reply = 'Posso localizar qualquer comunidade no mapa. Experimente digitar <em>Caeté</em>, <em>Jenipaúba</em>, <em>Piratuba</em>, <em>Bom Remédio</em> ou <em>Listar comunidades</em>.';
+        const match = findBestCommunity(raw);
+        if (match) {
+          selectCommunity(match.id, true);
+          reply = buildCommunityReply(match, q);
+        } else {
+          reply = 'Não encontrei correspondência exata para essa busca. Tente perguntar por <strong>Caeté</strong>, <strong>Jenipaúba</strong>, <strong>Piratuba</strong>, <strong>Bom Remédio</strong>, <strong>Comunidade do Rio</strong>, <strong>Comunidade da Mata</strong>, <strong>Comunidade do Sol</strong> ou <strong>Listar comunidades</strong>.';
+        }
       }
 
-      setTimeout(() => addChatMsg(reply, 'bot'), 220);
+      setTimeout(() => addChatMsg(reply, 'bot'), 200);
     }
 
     window.addEventListener('load', () => {
