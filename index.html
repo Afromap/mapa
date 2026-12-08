@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Afromap — Territórios Vivos, Histórias Conectadas</title>
+  <title>Afromap do Baixo Tocantins: Informática - 2024</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -50,7 +50,6 @@
       flex: 1;
     }
 
-    /* Cabeçalho idêntico ao Figma */
     .top-header {
       display: flex;
       justify-content: space-between;
@@ -62,7 +61,7 @@
     .kicker {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--terracotta);
       margin-bottom: 6px;
@@ -98,7 +97,6 @@
       color: var(--terracotta);
     }
 
-    /* Barra de filtros horizontal */
     .filter-bar {
       display: flex;
       align-items: center;
@@ -177,7 +175,6 @@
       background-color: #FCFBF8;
     }
 
-    /* Área principal: Lista à esquerda + Mapa fixo à direita */
     .content-grid {
       display: grid;
       grid-template-columns: 330px 1fr;
@@ -186,7 +183,6 @@
       flex: 1;
     }
 
-    /* Coluna esquerda: Comunidades */
     .left-column {
       display: flex;
       flex-direction: column;
@@ -369,7 +365,6 @@
       line-height: 1.4;
     }
 
-    /* Coluna direita: Mapa Fixo */
     .map-wrapper {
       position: sticky;
       top: 20px;
@@ -389,7 +384,6 @@
       background: #DCE4D5;
     }
 
-    /* Estilo suave nos tiles para harmonizar com o verde sálvia do Figma */
     .leaflet-tile-pane {
       filter: sepia(14%) saturate(75%) hue-rotate(48deg) brightness(98%) contrast(94%);
     }
@@ -399,7 +393,6 @@
       display: none !important;
     }
 
-    /* Sobreposições flutuantes do mapa (estilo Figma) */
     .map-top-pill {
       position: absolute;
       top: 16px;
@@ -534,13 +527,24 @@
       background: var(--green-dark);
     }
 
+    .legend-ring {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px dashed var(--terracotta);
+      background: rgba(158, 71, 42, 0.14);
+      display: inline-block;
+    }
+
     .map-caption {
       font-size: 10.5px;
       color: var(--text-secondary);
       margin-top: 2px;
+      background: rgba(250, 248, 243, 0.85);
+      padding: 2px 6px;
+      border-radius: 6px;
     }
 
-    /* Marcador circular verde escuro com halo translúcido (igual ao Figma) */
     .figma-marker-wrap {
       position: relative;
       width: 44px;
@@ -584,7 +588,6 @@
       transform: scale(1.08);
     }
 
-    /* Modal de Ficha Completa da Comunidade */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -605,7 +608,7 @@
       background: var(--surface-white);
       border: 1px solid var(--border-light);
       border-radius: 18px;
-      max-width: 720px;
+      max-width: 740px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
@@ -724,14 +727,43 @@
 
     .modal-source {
       margin-top: 16px;
-      padding: 10px 14px;
+      padding: 12px 14px;
       background: #F4F2EC;
       border-radius: 10px;
       font-size: 12px;
       color: var(--text-secondary);
+      line-height: 1.5;
     }
 
-    /* Chatbot flutuante discreto */
+    .ref-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ref-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .ref-item strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .ref-item ul {
+      margin-left: 18px;
+      margin-top: 4px;
+    }
+
     .chat-fab {
       position: fixed;
       bottom: 22px;
@@ -862,13 +894,14 @@
       cursor: pointer;
     }
 
-    /* Rodapé minimalista igual ao Figma */
     .bottom-footer {
       margin-top: 18px;
       padding-top: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       font-size: 12px;
       color: var(--text-muted);
     }
@@ -877,6 +910,23 @@
       font-weight: 700;
       color: var(--text-primary);
       font-size: 13px;
+    }
+
+    .footer-ref-btn {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .footer-ref-btn:hover {
+      background: var(--green-soft);
+      border-color: var(--green-mid);
     }
 
     @media (max-width: 920px) {
@@ -908,7 +958,7 @@
     <!-- Cabeçalho -->
     <header class="top-header">
       <div>
-        <div class="kicker">TERRITÓRIOS VIVOS, HISTÓRIAS CONECTADAS</div>
+        <div class="kicker">Afromap do Baixo Tocantins: Informática - 2024</div>
         <h1 class="main-title">Cada comunidade, uma história no mapa.</h1>
         <p class="subtitle">Conheça comunidades tradicionais e quilombolas, seus territórios, saberes e modos de viver.</p>
       </div>
@@ -1033,22 +1083,78 @@
           <div class="legend-pill">
             <span class="legend-dot"></span>
             Comunidade
+            <span class="legend-ring" style="margin-left:6px;"></span>
+            Exemplo de localização
           </div>
-          <span class="map-caption">Mapa interativo &bull; Baixo Tocantins, Pará</span>
+          <span class="map-caption">Exemplos ilustrativos de localização &bull; Baixo Tocantins, PA</span>
         </div>
       </section>
     </main>
 
-    <!-- Rodapé -->
+    <!-- Rodapé com acesso discreto às referências -->
     <footer class="bottom-footer">
       <span class="footer-brand">afromap</span>
-      <span>Baixo Tocantins &bull; Projeto Informática — Mapeamento Cultural e Territorial</span>
+      <span>Afromap do Baixo Tocantins: Informática - 2024 &bull; Mapeamento Cultural e Territorial</span>
+      <button class="footer-ref-btn" onclick="openReferencesModal()">Referências e Fontes</button>
     </footer>
   </div>
 
-  <!-- Modal de Ficha da Comunidade -->
+  <!-- Modal de Ficha Completa da Comunidade -->
   <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
     <div class="modal-card" id="modalContent"></div>
+  </div>
+
+  <!-- Modal de Referências e Fontes (discreto, fora da área principal) -->
+  <div class="modal-backdrop" id="refModal" onclick="if(event.target===this) closeRefModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge">Documentação do Projeto</span>
+          <h2 class="modal-title">Referências e Fontes Consultadas</h2>
+          <div class="modal-loc">Afromap do Baixo Tocantins: Informática - 2024</div>
+        </div>
+        <button class="modal-close" onclick="closeRefModal()">&times;</button>
+      </div>
+
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.5;margin-bottom:14px;">
+        Os exemplos de localização no mapa são ilustrativos para apoiar a visualização espacial no Baixo Tocantins. Os dados históricos, territoriais e culturais seguem os documentos reunidos no projeto:
+      </p>
+
+      <div class="ref-list">
+        <div class="ref-item">
+          <strong>Comunidade Quilombola do Ramal do Piratuba (Abaetetuba, PA)</strong>
+          <ul>
+            <li>Comissão Pró-Índio de São Paulo — Observatório Terras Quilombolas: <em>Terra Quilombola Ramal do Piratuba</em> (título ITERPA em 17/12/2010, Portaria nº 02938/2010, 959,8167 ha; ARQUITUBA).</li>
+            <li>SÁ, Talita Rodrigues de et al. <em>Estudo Toponímico de Comunidades Quilombolas do Itacuruçá e Piratuba no Município de Abaetetuba-PA</em>. Revista Foco, 2022.</li>
+            <li>SANTOS, Nice Cardoso dos. <em>Memória e etnicidade da comunidade quilombola do ramal do Piratuba no município de Abaetetuba/Pa</em>. TCC - UFPA, 2014.</li>
+            <li>TOUTONGE, Eliana Campos Pojo; RODRIGUES, Wanessa Gomes; FERREIRA, Wilma Cardoso. <em>Ancestralidades: pontos de vista e de vida das crianças da comunidade Quilombola do Piratuba, Abaetetuba (PA)</em>. Abaeté, 2024.</li>
+            <li>LOBATO, Raimundo Nonato de Sousa. <em>Gestão de recursos naturais em territórios quilombolas: o caso do território estadual quilombola do ramal do Piratuba</em>. Dissertação (Mestrado) - UFPA, 2020.</li>
+            <li>IBGE (Censo Demográfico 2022), dados do INCRA, Fundação Cultural Palmares e Exame (ago/2025 — Posto de Saúde Reginaldo Cardoso dos Santos).</li>
+          </ul>
+        </div>
+
+        <div class="ref-item">
+          <strong>Comunidade Quilombola Nossa Senhora do Bom Remédio (Rio Açacu / Ilha Xingu — Abaetetuba, PA)</strong>
+          <ul>
+            <li>Comunidade Quilombola Bom Remédio. <em>Protocolo Comunitário de Consulta Prévia, Livre, Informada, de Consentimento e Veto - Território Quilombola Bom Remédio</em>. Abaetetuba, 2020.</li>
+            <li>Comissão Pró-Índio de São Paulo — Observatório Terras Quilombolas: <em>Terra Quilombola Bom Remédio</em> (título ITERPA em 05/05/2002, 588,1670 ha; ARQUIA).</li>
+            <li>PARÁ / ITERPA. Decreto estadual de homologação do Território Estadual Quilombola Bom Remédio (2010).</li>
+            <li>MACHADO, Maria Izabel dos Santos. <em>Abaetetuba e o contexto do Grande Projeto do Tup da Cargill: o caso do Território Quilombola Insular Bom Remédio</em>. TCC - UFPA, 2025.</li>
+            <li>Prefeitura Municipal de Abaetetuba (jun/2025 — ação itinerante de saúde no Rio Açacu) e material do Fundo Dema / FASE / Nova Cartografia Social da Amazônia.</li>
+          </ul>
+        </div>
+
+        <div class="ref-item">
+          <strong>Comunidade Quilombola do Caeté e Comunidade do Rio Jenipaúba / Genipaúba (Abaetetuba, PA)</strong>
+          <ul>
+            <li>Comissão Pró-Índio — <em>Ramal do Caeté</em> (ITERPA 06/03/2018, 1.345,3062 ha) e <em>Ilhas de Abaetetuba</em> (ITERPA 05/06/2002, 9.076,1909 ha; INCRA 2025).</li>
+            <li>Prefeitura de Abaetetuba — <em>Comunidade Quilombola ganha arena de vôlei</em> (2025) e <em>Ecoturismo impulsiona comunidades ribeirinhas e quilombolas de Abaetetuba</em>.</li>
+            <li>AZEVEDO. <em>Memória cotidiana do quilombo Rio Genipaúba</em>. Museu Paraense Emílio Goeldi, 2025.</li>
+            <li>Mapa Cultural do Pará — <em>Juci do Jenipaúba</em>; MONTEIRO (UFPA, 2008) e IBGE (Mapa municipal estatístico de Abaetetuba, Censo 2022).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Chatbot Flutuante -->
@@ -1083,7 +1189,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    // Banco de dados unificado (sem numeração de grupos 1 a 9)
     const comunidadesDB = [
       {
         id: 1,
@@ -1091,13 +1196,15 @@
         municipio: "Abaetetuba / Moju, PA",
         povo: "Quilombola",
         coords: [-1.815, -48.845],
-        resumoCurto: "Território titulado no Ramal do Caeté, com forte resistência cultural, capoeira e agricultura familiar.",
+        raioExemplo: 2600,
+        rotaExemplo: [[-1.735, -48.882], [-1.775, -48.865], [-1.815, -48.845]],
+        resumoCurto: "Território titulado no Ramal do Caeté (~28 km da sede), com capoeira, agricultura familiar e arena comunitária (2025).",
         tagRodape: "Cultura e resistência",
-        territorio: "Ramal do Caeté — 1.345,3062 ha (Abaetetuba e Moju)",
-        titulacao: "Titulado pelo ITERPA em 06/03/2018",
+        territorio: "Ramal do Caeté — 1.345,3062 ha (Abaetetuba e Moju; ~28 km da sede de Abaetetuba)",
+        titulacao: "Titulado pelo ITERPA em 06/03/2018 (Associação da Comunidade Remanescente de Quilombo do Caeté)",
         familias: "Famílias reconhecidas na propriedade coletiva do Ramal do Caeté",
         lideranca: "Valdir Santos (Presidente da Associação de Moradores em 2025) e Associação da Comunidade Remanescente de Quilombo do Caeté",
-        historia: "Localizada na zona rural a cerca de 28 km da sede de Abaetetuba, a Vila/Ramal do Caeté conquistou o reconhecimento identitário e a titulação coletiva em 2018. Em 2025, a mobilização comunitária também resultou na inauguração da arena esportiva 'Ampliando horizontes no Caeté'.",
+        historia: "Situada na zona rural a cerca de 28 km da sede de Abaetetuba e abrangendo áreas de Abaetetuba e Moju, a comunidade conquistou a titulação coletiva em 2018 após luta fundiária e identitária. Em 2025, recebeu a arena esportiva 'Ampliando horizontes no Caeté' (18 × 13 m).",
         cultura: "Forte identidade afro-brasileira marcada por tradições religiosas, rodas de capoeira, agricultura familiar, solidariedade comunitária e ações educativas e esportivas.",
         saberes: ["Capoeira", "Agricultura familiar", "Tradições religiosas", "Vivência solidária"],
         fonte: "Comissão Pró-Índio (Ramal do Caeté) e Prefeitura Municipal de Abaetetuba (2025)."
@@ -1108,50 +1215,56 @@
         municipio: "Abaetetuba, PA",
         povo: "Quilombola Ribeirinha",
         coords: [-1.725, -48.945],
-        resumoCurto: "Comunidade insular de várzea com acesso fluvial, ladainha antiga em latim e artesanato de biojóias.",
+        raioExemplo: 2800,
+        rotaExemplo: [[-1.725, -48.885], [-1.718, -48.915], [-1.725, -48.945]],
+        resumoCurto: "Comunidade insular de várzea (~20 min de rabeta), ladainha antiga em latim, biojóias e protocolo de consulta.",
         tagRodape: "Rios e memórias",
-        territorio: "Integra o Território Quilombola Ilhas de Abaetetuba (9.076,1909 ha no conjunto)",
-        titulacao: "Titulado pelo ITERPA em 05/06/2002 (dentro das Ilhas de Abaetetuba)",
+        territorio: "Ilhas/várzeas de Abaetetuba — integra o conjunto das Ilhas de Abaetetuba (9.076,1909 ha)",
+        titulacao: "Titulado pelo ITERPA em 05/06/2002 (dentro do Território Quilombola Ilhas de Abaetetuba)",
         familias: "Aprox. 2.000 famílias no conjunto coletivo das Ilhas de Abaetetuba (INCRA, 2025)",
-        lideranca: "ARQUIA (Associação das Ilhas) e Juci do Jenipaúba (Presidenta da Associação de Mulheres Artesãs Quilombolas do Rio Jenipaúba)",
-        historia: "Formada desde meados do século XIX e batizada pela abundância de jenipapeiros, tem acesso fluvial de cerca de 20 minutos de rabeta pelos rios Maratauíra e Abaeté. Possui trajetória histórica de mobilização por escola comunitária (1998), criação da ARQUIA (2001), energia elétrica e protocolo de consulta prévia.",
-        cultura: "Preserva a 'ladainha antiga' rezada em latim nos festejos de São João e no mês mariano (padroeiro Sagrado Coração de Jesus), além de pesca, extração de açaí, casa de farinha, plantas medicinais, biojóias de sementes e papel de fibras naturais.",
+        lideranca: "ARQUIA e Juci do Jenipaúba (Presidenta da Associação de Mulheres Artesãs Quilombolas do Rio Jenipaúba)",
+        historia: "Formada desde meados do século XIX e ligada ao cultivo de jenipapeiros, com acesso fluvial pelos rios Maratauíra e Abaeté até o rio Genipaúba. Conta com escola comunitária (1998), energia via Luz para Todos (2007) e protocolo de consulta prévia (2021–2024).",
+        cultura: "Preserva a 'ladainha antiga' em latim nos festejos de São João e no mês mariano (padroeiro Sagrado Coração de Jesus), além de pesca, farinha, açaí, plantas medicinais, biojóias e papel de fibras naturais.",
         saberes: ["Ladainha antiga em latim", "Biojóias e fibras naturais", "Manejo de açaí e farinha", "Protocolo de consulta"],
-        fonte: "Comissão Pró-Índio, Museu Paraense Emílio Goeldi (Azevedo, 2025), Mapa Cultural do Pará e IBGE."
+        fonte: "Comissão Pró-Índio, Museu Paraense Emílio Goeldi (Azevedo, 2025), Mapa Cultural do Pará, Monteiro (2008) e IBGE."
       },
       {
         id: 3,
-        nome: "Comunidade Quilombola Piratuba",
+        nome: "Comunidade Quilombola do Ramal do Piratuba",
         municipio: "Abaetetuba, PA",
         povo: "Quilombola",
         coords: [-1.765, -48.895],
-        resumoCurto: "Histórias, festejos religiosos e saberes tradicionais construídos às margens das águas de Abaetetuba.",
+        raioExemplo: 2500,
+        rotaExemplo: [[-1.735, -48.882], [-1.752, -48.890], [-1.765, -48.895]],
+        resumoCurto: "Na PA-252 (~15–20 km da sede), às margens do Igarapé Piratuba: farinha, açaí, festa de agosto e ARQUITUBA.",
         tagRodape: "Rios e memórias",
-        territorio: "Região rural e ribeirinha de Abaetetuba, PA",
-        titulacao: "Território tradicional reconhecido no Baixo Tocantins",
-        familias: "Organização familiar comunitária tradicional",
-        lideranca: "Associação Comunitária e lideranças locais de Piratuba",
-        historia: "Comunidade histórica de Abaetetuba constituída por famílias afro-amazônicas que mantêm laços de parentesco, trabalho coletivo na roça e forte vínculo com os igarapés e rios da região.",
-        cultura: "Celebrações religiosas tradicionais, mutirões comunitários, produção artesanal de farinha de mandioca, extrativismo do açaí e transmissão oral das memórias dos mais velhos.",
-        saberes: ["Produção de farinha", "Extrativismo do açaí", "Festejos comunitários", "Memória oral"],
-        fonte: "Levantamento de campo — Projeto AfroMap Baixo Tocantins."
+        territorio: "Zona rural na PA-252 (~15–20 km da sede), cortada pelo Igarapé Piratuba — 959,8167 ha",
+        titulacao: "Título de domínio coletivo pelo ITERPA em 17/12/2010 (Portaria nº 02938/2010; ARQUITUBA)",
+        familias: "176 famílias (INCRA/titulação); 801 pessoas no Censo IBGE 2022 (estimativas locais até ~970 ou ~2.000 na região)",
+        lideranca: "ARQUITUBA (fundada em 2004): Wilma Cardoso Ferreira, Reginaldo Cardoso dos Santos, Nice dos Santos e Maria Auxiliadora dos Santos Souza",
+        historia: "Ocupação iniciada por volta de 1905 com a família de Pedro Estulano vinda pelo Rio Moju até as margens do Igarapé Piratuba ('fartura de peixes' em Tupi-Guarani). Recebeu o primeiro posto de saúde em julho de 2025.",
+        cultura: "Agricultura familiar (mandioca e farinha), pesca, extrativismo do açaí, festa de Nossa Senhora do Perpétuo Socorro na última semana de agosto, bloco do pinico e narrativas da oralidade.",
+        saberes: ["Produção de farinha", "Extrativismo do açaí", "Festejos e oralidade", "Organização ARQUITUBA"],
+        fonte: "Comissão Pró-Índio, ITERPA (2010), Sá et al. (2022), Santos (2014), Toutonge et al. (2024), Lobato (2020), IBGE e Exame (2025)."
       },
       {
         id: 4,
-        nome: "Quilombo Bom Remédio",
+        nome: "Comunidade Quilombola Nossa Senhora do Bom Remédio",
         municipio: "Abaetetuba, PA",
-        povo: "Quilombola",
+        povo: "Quilombola Ribeirinha",
         coords: [-1.845, -48.875],
-        resumoCurto: "Território de resistência quilombola, medicina tradicional com ervas da floresta e agricultura familiar.",
+        raioExemplo: 2400,
+        rotaExemplo: [[-1.735, -48.882], [-1.795, -48.878], [-1.845, -48.875]],
+        resumoCurto: "No Rio Açacu / Ilha Xingu (~14 km do centro): mais de dois séculos, açaí, bacaba, ladainhas e Protocolo (2020).",
         tagRodape: "Saberes da floresta",
-        territorio: "Zona rural de Abaetetuba, Baixo Tocantins - PA",
-        titulacao: "Comunidade Remanescente de Quilombo certificada",
-        familias: "Famílias quilombolas organizadas em associação",
-        lideranca: "Associação Quilombola de Bom Remédio e lideranças comunitárias",
-        historia: "O Quilombo Bom Remédio tem sua história ligada à ocupação ancestral e à defesa do território rural de Abaetetuba, destacando-se pelo protagonismo comunitário e preservação ambiental.",
-        cultura: "Uso tradicional de plantas medicinais, garrafadas e ervas nativas, roçados familiares, culinária regional à base de mandioca e festividades culturais afro-paraenses.",
-        saberes: ["Plantas medicinais", "Agricultura familiar", "Culinária quilombola", "Defesa territorial"],
-        fonte: "Levantamento de campo — Projeto AfroMap Baixo Tocantins."
+        territorio: "Margens do Rio Açacu, Ilha Xingu (~14 km do centro de Abaetetuba) — 588,1670 ha",
+        titulacao: "Título de domínio coletivo pelo ITERPA em 05/05/2002 (ARQUIA) e Território Estadual Quilombola (2010)",
+        familias: "~305 famílias no Protocolo Comunitário (2020); 131 famílias citadas no decreto estadual de homologação (2010)",
+        lideranca: "ARQUIA (fundada em 2001) e comissão do Protocolo (2020); lideranças históricas como Maria de Lourdes, Rosalina, Ramiro, Nazareno e Romildes Teles",
+        historia: "Trajetória de mais de dois séculos ligada ao Rio Açacu, à pesca, agricultura e extrativismo, com mobilização pela demarcação desde a década de 1980/1989 e publicação do Protocolo Comunitário em junho de 2020.",
+        cultura: "Açaí, bacaba, farinha de mandioca e pesca artesanal; festividade de Nossa Senhora do Bom Remédio, rezas do terço e ladainhas em latim.",
+        saberes: ["Açaí, bacaba e farinha", "Pesca e extrativismo", "Ladainhas e festividade", "Protocolo Comunitário (2020)"],
+        fonte: "Protocolo Comunitário Bom Remédio (2020), Comissão Pró-Índio, ITERPA, Machado (UFPA, 2025) e Prefeitura de Abaetetuba (2025)."
       },
       {
         id: 5,
@@ -1159,16 +1272,18 @@
         municipio: "Abaetetuba, PA",
         povo: "Tradicional",
         coords: [-1.715, -48.880],
-        resumoCurto: "Histórias e saberes que seguem o ritmo das águas e das marés do Baixo Tocantins.",
+        raioExemplo: 2100,
+        rotaExemplo: [[-1.725, -48.882], [-1.715, -48.880]],
+        resumoCurto: "Exemplo ilustrativo de comunidade ribeirinha no entorno fluvial de Abaetetuba, ligada às marés e aos rios.",
         tagRodape: "Rios e memórias",
-        territorio: "Ilhas e margens fluviais de Abaetetuba, PA",
-        titulacao: "Território tradicional ribeirinho",
+        territorio: "Entorno fluvial e insular de Abaetetuba, PA (referência ilustrativa)",
+        titulacao: "Território tradicional ribeirinho (registro ilustrativo no mapa)",
         familias: "Comunidade ribeirinha familiar",
         lideranca: "Representantes comunitários locais",
-        historia: "Comunidade moldada pela dinâmica dos rios e furos do estuário do Tocantins, onde a navegação, a pesca e o manejo das várzeas organizam o cotidiano.",
-        cultura: "Pesca artesanal, construção de embarcações, manejo sustentável de açaizais e celebrações religiosas fluviais.",
+        historia: "Marcada pela relação cotidiana com os rios e furos do estuário do Tocantins, onde a navegação, a pesca e o manejo das várzeas organizam a vida local.",
+        cultura: "Pesca artesanal, navegação fluvial, manejo de açaizais e celebrações comunitárias.",
         saberes: ["Pesca artesanal", "Manejo de várzea", "Cultura fluvial"],
-        fonte: "Prototipagem territorial AfroMap."
+        fonte: "Prototipagem territorial Afromap do Baixo Tocantins: Informática - 2024."
       },
       {
         id: 6,
@@ -1176,16 +1291,18 @@
         municipio: "Cametá, PA",
         povo: "Quilombola",
         coords: [-2.242, -49.495],
-        resumoCurto: "Saberes da floresta e tradições compartilhadas entre gerações no município de Cametá.",
+        raioExemplo: 3200,
+        rotaExemplo: [[-2.242, -49.495]],
+        resumoCurto: "Exemplo ilustrativo na região de Cametá, com saberes da floresta, roça e tradições afro-amazônicas.",
         tagRodape: "Saberes da floresta",
-        territorio: "Zona rural e quilombola de Cametá, PA",
-        titulacao: "Território quilombola no Baixo Tocantins",
+        territorio: "Região rural e quilombola de Cametá, PA (referência ilustrativa)",
+        titulacao: "Território quilombola no Baixo Tocantins (registro ilustrativo no mapa)",
         familias: "Famílias tradicionais cametaenses",
         lideranca: "Associação de Moradores e Quilombolas local",
-        historia: "Situada em Cametá, um dos principais polos históricos de resistência negra e cabocla do Pará, preserva sistemas agroflorestais e laços de solidariedade.",
-        cultura: "Samba de cacete, banguê, coleta de frutos da floresta, roça de mandioca e festividades de santos padroeiros.",
+        historia: "Situada no entorno de Cametá, território histórico do Baixo Tocantins com forte presença de sistemas agroflorestais e memória coletiva.",
+        cultura: "Samba de cacete, coleta de frutos da floresta, roça de mandioca e festividades locais.",
         saberes: ["Samba de cacete", "Agrofloresta", "Tradição oral"],
-        fonte: "Prototipagem territorial AfroMap."
+        fonte: "Prototipagem territorial Afromap do Baixo Tocantins: Informática - 2024."
       },
       {
         id: 7,
@@ -1193,16 +1310,18 @@
         municipio: "Igarapé-Miri, PA",
         povo: "Tradicional",
         coords: [-1.975, -48.960],
-        resumoCurto: "Um território de encontros, cultura, produção de açaí e pertencimento comunitário.",
+        raioExemplo: 2800,
+        rotaExemplo: [[-1.975, -48.960]],
+        resumoCurto: "Exemplo ilustrativo em Igarapé-Miri, associado à cultura do açaí e à sociabilidade das áreas de várzea.",
         tagRodape: "Cultura e território",
-        territorio: "Igarapé-Miri, Baixo Tocantins - PA",
-        titulacao: "Território tradicional do Baixo Tocantins",
+        territorio: "Igarapé-Miri, Baixo Tocantins - PA (referência ilustrativa)",
+        titulacao: "Território tradicional do Baixo Tocantins (registro ilustrativo no mapa)",
         familias: "Famílias extrativistas e agricultoras",
         lideranca: "Associação comunitária local",
-        historia: "Localizada em Igarapé-Miri, referência na cultura do açaí e na sociabilidade ribeirinha e quilombola do Baixo Tocantins.",
-        cultura: "Festivais culturais, mutirões de colheita, culinária tradicional e preservação das áreas de várzea.",
+        historia: "Localizada no entorno de Igarapé-Miri, município tradicionalmente vinculado ao manejo do açaí e à vida nas várzeas do Baixo Tocantins.",
+        cultura: "Cultura do açaí, mutirões comunitários, culinária tradicional e encontros culturais.",
         saberes: ["Cultura do açaí", "Festivais locais", "Sociabilidade comunitária"],
-        fonte: "Prototipagem territorial AfroMap."
+        fonte: "Prototipagem territorial Afromap do Baixo Tocantins: Informática - 2024."
       }
     ];
 
@@ -1210,7 +1329,6 @@
     let sortAsc = false;
     let baseLayerIndex = 0;
 
-    // Inicializa o mapa centralizado no Baixo Tocantins (Abaetetuba / Igarapé-Miri / Cametá)
     const defaultCenter = [-1.88, -49.05];
     const defaultZoom = 9;
 
@@ -1240,6 +1358,7 @@
     }
 
     let markersById = {};
+    let exampleShapesById = {};
 
     function createFigmaIcon(num, isSelected) {
       return L.divIcon({
@@ -1259,7 +1378,6 @@
       const container = document.getElementById('cardsContainer');
       container.innerHTML = '';
 
-      // Atualiza contadores
       const padded = String(items.length).padStart(2, '0');
       document.getElementById('countBadge').textContent = padded;
       document.getElementById('showingText').textContent =
@@ -1267,15 +1385,15 @@
       document.getElementById('mapPillText').textContent =
         `${items.length} ${items.length === 1 ? 'comunidade mapeada' : 'comunidades mapeadas'}`;
 
-      // Limpa marcadores anteriores
       Object.values(markersById).forEach(m => map.removeLayer(m));
+      Object.values(exampleShapesById).forEach(group => group.forEach(layer => map.removeLayer(layer)));
       markersById = {};
+      exampleShapesById = {};
 
       items.forEach((item, index) => {
         const displayNum = index + 1;
         const isSelected = item.id === selectedId;
 
-        // Cria card à esquerda
         const card = document.createElement('article');
         card.className = 'comm-card' + (isSelected ? ' active' : '');
         card.id = `comm-card-${item.id}`;
@@ -1307,10 +1425,36 @@
 
         container.appendChild(card);
 
-        // Cria marcador circular no mapa
+        // Exemplo ilustrativo de área e percurso/referência no mapa
+        const shapes = [];
+        const circle = L.circle(item.coords, {
+          radius: item.raioExemplo || 2400,
+          color: isSelected ? '#9E472A' : '#1E4634',
+          weight: isSelected ? 2.5 : 1.5,
+          dashArray: '5, 5',
+          fillColor: isSelected ? '#9E472A' : '#2E664C',
+          fillOpacity: isSelected ? 0.16 : 0.08
+        }).addTo(map);
+        circle.bindTooltip(`Exemplo de localização: ${item.nome}`, { direction: 'top' });
+        shapes.push(circle);
+
+        if (item.rotaExemplo && item.rotaExemplo.length > 1) {
+          const line = L.polyline(item.rotaExemplo, {
+            color: isSelected ? '#9E472A' : '#2E664C',
+            weight: isSelected ? 2.5 : 1.8,
+            dashArray: '4, 6',
+            opacity: isSelected ? 0.85 : 0.45
+          }).addTo(map);
+          shapes.push(line);
+        }
+
+        exampleShapesById[item.id] = shapes;
+
         const marker = L.marker(item.coords, {
           icon: createFigmaIcon(displayNum, isSelected)
         }).addTo(map);
+
+        marker.bindTooltip(`<strong>${displayNum}. ${item.nome}</strong><br><span style="font-size:11px;">${item.municipio} (exemplo)</span>`);
 
         marker.on('click', () => {
           selectCommunity(item.id, false);
@@ -1335,7 +1479,8 @@
           item.municipio.toLowerCase().includes(q) ||
           item.povo.toLowerCase().includes(q) ||
           item.resumoCurto.toLowerCase().includes(q) ||
-          item.lideranca.toLowerCase().includes(q);
+          item.lideranca.toLowerCase().includes(q) ||
+          item.territorio.toLowerCase().includes(q);
         return matchMun && matchPovo && matchQuery;
       });
 
@@ -1414,7 +1559,7 @@
             <strong>${item.titulacao}</strong>
           </div>
           <div class="info-box">
-            <span>Famílias</span>
+            <span>Famílias / População</span>
             <strong>${item.familias}</strong>
           </div>
           <div class="info-box">
@@ -1446,7 +1591,14 @@
       document.getElementById('detailModal').classList.remove('open');
     }
 
-    // Chatbot
+    function openReferencesModal() {
+      document.getElementById('refModal').classList.add('open');
+    }
+
+    function closeRefModal() {
+      document.getElementById('refModal').classList.remove('open');
+    }
+
     function toggleChat() {
       document.getElementById('chatPanel').classList.toggle('open');
     }
@@ -1473,21 +1625,21 @@
       addChatMsg(raw, 'user');
       input.value = '';
 
-      const q = raw.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      const q = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       let reply = '';
 
       if (q.includes('caete')) {
         selectCommunity(1, true);
-        reply = '<strong>Comunidade Quilombola do Caeté</strong> (Abaetetuba/Moju): território de 1.345,3062 ha titulado pelo ITERPA em 2018. Destaca-se pela capoeira, agricultura familiar e pela arena esportiva inaugurada em 2025.';
+        reply = '<strong>Comunidade Quilombola do Caeté</strong> (Abaetetuba/Moju): território de 1.345,3062 ha titulado pelo ITERPA em 2018 (~28 km da sede). Destaca-se pela capoeira, agricultura familiar e pela arena esportiva inaugurada em 2025.';
       } else if (q.includes('jenipauba') || q.includes('genipauba')) {
         selectCommunity(2, true);
         reply = '<strong>Comunidade do Rio Jenipaúba / Genipaúba</strong> (Ilhas de Abaetetuba): acesso fluvial pelos rios Maratauíra e Abaeté (~20 min de rabeta), titulada em 2002, conhecida pela ladainha antiga em latim e biojóias.';
       } else if (q.includes('piratuba')) {
         selectCommunity(3, true);
-        reply = '<strong>Comunidade Quilombola Piratuba</strong> (Abaetetuba): comunidade tradicional marcada pelos festejos religiosos, produção de farinha e saberes ribeirinhos.';
+        reply = '<strong>Comunidade Quilombola do Ramal do Piratuba</strong> (Abaetetuba): na PA-252 (~15–20 km da sede), às margens do Igarapé Piratuba, 959,8167 ha titulados em 2010, ARQUITUBA, festa de agosto e posto de saúde inaugurado em 2025.';
       } else if (q.includes('bom remedio')) {
         selectCommunity(4, true);
-        reply = '<strong>Quilombo Bom Remédio</strong> (Abaetetuba): referência em medicina tradicional com ervas da floresta, agricultura familiar e resistência quilombola.';
+        reply = '<strong>Comunidade Quilombola Nossa Senhora do Bom Remédio</strong> (Rio Açacu / Ilha Xingu, Abaetetuba): ~14 km do centro, 588,1670 ha titulados em 2002 (ARQUIA), mais de dois séculos de história, açaí, bacaba e Protocolo Comunitário (2020).';
       } else if (q.includes('listar') || q.includes('todas') || q.includes('comunidades')) {
         reply = comunidadesDB.map((c, i) => `${i + 1}. <strong>${c.nome}</strong> (${c.municipio})`).join('<br>');
       } else {
@@ -1497,7 +1649,6 @@
       setTimeout(() => addChatMsg(reply, 'bot'), 220);
     }
 
-    // Garante que o mapa renderize sem áreas cinzas ao abrir ou redimensionar
     window.addEventListener('load', () => {
       applyFilters();
       setTimeout(() => map.invalidateSize(), 150);
